@@ -1,0 +1,7 @@
+numpy
+faiss-cpu
+pandas
+scikit-learn
+matplotlib
+pyyaml
+pytest

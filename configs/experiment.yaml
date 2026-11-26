@@ -1,0 +1,41 @@
+experiment:
+  name: filtered_ann_benchmark
+  seed: 42
+
+dataset:
+  name: sift1m
+  num_vectors: 10000
+  dimension: 128
+  num_queries: 100
+  dtype: float32
+
+search:
+  metric: l2
+  k: 10
+  target_recall: 0.95
+
+filters:
+  predicate: numeric_threshold
+  selectivities:
+    - 0.05
+    - 0.25
+    - 0.75
+  correlation_types:
+    - uncorrelated
+    - correlated
+  local_neighborhood_size: 100
+
+strategies:
+  - prefilter
+  - postfilter
+  - acorn
+
+benchmark:
+  num_threads: 1
+  warmup_queries: 10
+  repetitions: 5
+
+output:
+  raw_results: results/raw/
+  summaries: results/summaries/
+  figures: results/figures/

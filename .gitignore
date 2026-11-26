@@ -221,3 +221,16 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+.venv/
+__pycache__/
+.pytest_cache/
+.DS_Store
+.vscode/
+
+data/raw/*
+data/processed/*
+results/raw/*
+
+third_party/acorn/
+build/
