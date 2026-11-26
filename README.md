@@ -49,7 +49,12 @@ The experimental results will be used to develop and evaluate a threshold-based 
 
 Create a Python virtual environment and install the dependencies listed in `requirements.txt`.
 
-ACORN installation instructions will be added following integration.
+Install ACORN library into the 'third_party' directory and navigate to the correct commit hash--
+
+```
+git clone https://github.com/guestrin-lab/ACORN.git third_party/acorn
+git -C third_party/acorn checkout c259f11cdbec880671658eaa0d8747e2cc9de79d
+```
 
 ## Repository Structure
 
