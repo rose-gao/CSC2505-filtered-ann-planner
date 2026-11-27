@@ -46,3 +46,13 @@ output:
 evaluation:
   tuning_fraction: 0.30
   split_seed: 43
+
+strategy_parameters:
+  prefilter:
+    backend: numpy
+
+  postfilter:
+    M: 32
+    ef_construction: 200
+    ef_search: 256
+    candidate_count: 200

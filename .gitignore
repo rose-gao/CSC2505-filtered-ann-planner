@@ -230,5 +230,8 @@ __pycache__/
 
 data/raw/*
 
-third_party/acorn/
 build/
+
+# ACORN generated build artifacts
+/third_party/acorn/build/
+/third_party/acorn/build-*/
