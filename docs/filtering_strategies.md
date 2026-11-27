@@ -228,3 +228,25 @@ The main limitations are:
 - Held-out evaluation has not yet been performed.
 
 Subsequent work will integrate ACORN, tune search parameters, perform repeated benchmarking, and evaluate adaptive strategy selection using the held-out query set.
+
+
+
+## Building ACORN
+Working build command--
+```
+cmake -S third_party/acorn \
+      -B third_party/acorn/build \
+      -G Ninja \
+      -DCMAKE_BUILD_TYPE=Release \
+      -DCMAKE_C_COMPILER=gcc \
+      -DCMAKE_CXX_COMPILER=g++ \
+      -DCMAKE_PREFIX_PATH=C:/msys64/ucrt64 \
+      -DFAISS_ENABLE_GPU=OFF \
+      -DFAISS_ENABLE_PYTHON=OFF \
+      -DFAISS_OPT_LEVEL=generic \
+      -DBUILD_TESTING=OFF \
+      -DBUILD_SHARED_LIBS=OFF \
+      -DBLA_VENDOR=OpenBLAS \
+      -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+      -DCMAKE_SKIP_INSTALL_RULES=ON
+```
