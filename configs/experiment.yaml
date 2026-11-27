@@ -56,3 +56,12 @@ strategy_parameters:
     ef_construction: 200
     ef_search: 256
     candidate_count: 200
+  
+  acorn:
+    M: 32
+    gamma: 12
+    M_beta: 32
+    ef_search: 256
+    executable: third_party/acorn/build/acorn_benchmark.exe
+    runtime_bin_dir: C:/msys64/ucrt64/bin
+    timeout_seconds: 600
