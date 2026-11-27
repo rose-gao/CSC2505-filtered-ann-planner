@@ -11,6 +11,11 @@
 #include <cstdint>
 #include <cstdio>
 
+#ifdef _WIN32
+#include <malloc.h>
+#include <cerrno>
+#endif
+
 #ifdef _MSC_VER
 
 /*******************************************************
@@ -84,11 +89,18 @@ inline int __builtin_clzll(uint64_t x) {
 
 #else
 /*******************************************************
- * Linux and OSX
+ * GCC and Clang (including MinGW on Windows)
  *******************************************************/
 
 #define FAISS_API
+
+#ifdef _WIN32
+#define posix_memalign(p, a, s) \
+    (((*(p)) = _aligned_malloc((s), (a))), *(p) ? 0 : errno)
+#define posix_memalign_free _aligned_free
+#else
 #define posix_memalign_free free
+#endif
 
 // aligned should be *in front* of the declaration, for compatibility with
 // windows
@@ -96,8 +108,22 @@ inline int __builtin_clzll(uint64_t x) {
 
 #endif // _MSC_VER
 
-#if defined(__GNUC__) || defined(__clang__)
-#define FAISS_DEPRECATED(msg) __attribute__((deprecated(msg)))
-#else
-#define FAISS_DEPRECATED(msg)
-#endif // GCC or Clang
+// #else
+// /*******************************************************
+//  * Linux and OSX
+//  *******************************************************/
+
+// #define FAISS_API
+// #define posix_memalign_free free
+
+// // aligned should be *in front* of the declaration, for compatibility with
+// // windows
+// #define ALIGNED(x) __attribute__((aligned(x)))
+
+// #endif // _MSC_VER
+
+// #if defined(__GNUC__) || defined(__clang__)
+// #define FAISS_DEPRECATED(msg) __attribute__((deprecated(msg)))
+// #else
+// #define FAISS_DEPRECATED(msg)
+// #endif // GCC or Clang

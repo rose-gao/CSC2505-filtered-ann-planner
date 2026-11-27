@@ -14,6 +14,7 @@
 #include <cmath>
 #include <cstdio>
 #include <cstring>
+#include <cstdint>
 
 #include <faiss/impl/FaissAssert.h>
 #include <faiss/impl/platform_macros.h>
@@ -1396,7 +1397,10 @@ void fvec_madd(size_t n, const float* a, float bf, const float* b, float* c) {
 #ifdef __AVX2__
     fvec_madd_avx2(n, a, bf, b, c);
 #else
-    if ((n & 3) == 0 && ((((long)a) | ((long)b) | ((long)c)) & 15) == 0)
+    if ((n & 3) == 0 &&
+    ((reinterpret_cast<std::uintptr_t>(a) |
+      reinterpret_cast<std::uintptr_t>(b) |
+      reinterpret_cast<std::uintptr_t>(c)) & 15) == 0)
         fvec_madd_sse(n, a, bf, b, c);
     else
         fvec_madd_ref(n, a, bf, b, c);
@@ -1506,7 +1510,10 @@ int fvec_madd_and_argmin(
         float bf,
         const float* b,
         float* c) {
-    if ((n & 3) == 0 && ((((long)a) | ((long)b) | ((long)c)) & 15) == 0)
+    if ((n & 3) == 0 &&
+    ((reinterpret_cast<std::uintptr_t>(a) |
+      reinterpret_cast<std::uintptr_t>(b) |
+      reinterpret_cast<std::uintptr_t>(c)) & 15) == 0)
         return fvec_madd_and_argmin_sse(n, a, bf, b, c);
     else
         return fvec_madd_and_argmin_ref(n, a, bf, b, c);

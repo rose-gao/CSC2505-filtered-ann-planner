@@ -10,7 +10,7 @@
 #pragma once
 
 #include <vector>
-
+#include <ctime>
 #include <faiss/IndexFlat.h>
 #include <faiss/IndexPQ.h>
 #include <faiss/IndexScalarQuantizer.h>
@@ -92,7 +92,8 @@ struct IndexACORN : Index {
                 if (debugFlag) {
                 struct timeval tval;
                 gettimeofday(&tval, NULL);
-                struct tm *tm_info = localtime(&tval.tv_sec);
+                time_t seconds = static_cast<time_t>(tval.tv_sec);
+                struct tm *tm_info = localtime(&seconds);
                 char timeBuff[25] = "";
                 strftime(timeBuff, 25, "%H:%M:%S", tm_info);
                 char timeBuffWithMilli[50] = "";

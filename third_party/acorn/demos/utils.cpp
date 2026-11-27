@@ -18,6 +18,7 @@
 
 
 // added these
+#include <ctime>
 #include <faiss/Index.h>
 #include <stdlib.h>
 #include <stdio.h>
@@ -155,7 +156,8 @@ void debugTime() {
 	if (debugFlag) {
         struct timeval tval;
         gettimeofday(&tval, NULL);
-        struct tm *tm_info = localtime(&tval.tv_sec);
+        time_t seconds = static_cast<time_t>(tval.tv_sec);
+        struct tm *tm_info = localtime(&seconds);
         char timeBuff[25] = "";
         strftime(timeBuff, 25, "%H:%M:%S", tm_info);
         char timeBuffWithMilli[50] = "";

@@ -10,7 +10,7 @@
 #include <faiss/impl/ACORN.h>
 
 #include <string>
-
+#include <ctime>
 #include <faiss/impl/AuxIndexStructures.h>
 #include <faiss/impl/DistanceComputer.h>
 #include <faiss/impl/IDSelector.h>
@@ -38,7 +38,8 @@ void debugTime() {
 	if (debugFlag || debugSearchFlag) {
         struct timeval tval;
         gettimeofday(&tval, NULL);
-        struct tm *tm_info = localtime(&tval.tv_sec);
+        time_t seconds = static_cast<time_t>(tval.tv_sec);
+        struct tm *tm_info = localtime(&seconds);
         char timeBuff[25] = "";
         strftime(timeBuff, 25, "%H:%M:%S", tm_info);
         char timeBuffWithMilli[50] = "";
