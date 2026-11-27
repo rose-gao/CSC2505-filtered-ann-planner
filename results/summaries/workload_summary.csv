@@ -1,0 +1,7 @@
+filter_id,correlation_type,target_selectivity,global_selectivity,num_queries,local_mean,local_std,local_min,local_median,local_max,zero_local_queries,zero_local_fraction
+corr_005,correlated,0.05,0.05,100,0.0429,0.08733188756610376,0.0,0.0,0.59,54,0.54
+corr_025,correlated,0.25,0.25,100,0.2666,0.31679333989530184,0.0,0.13,1.0,25,0.25
+corr_075,correlated,0.75,0.75,100,0.631,0.36951373998865594,0.0,0.775,1.0,4,0.04
+uncorr_005,uncorrelated,0.05,0.05,100,0.0521,0.02090357854434489,0.0,0.05,0.1,1,0.01
+uncorr_025,uncorrelated,0.25,0.25,100,0.2421,0.03990632971741641,0.16,0.24,0.34,0,0.0
+uncorr_075,uncorrelated,0.75,0.75,100,0.7491,0.046473518037565,0.59,0.75,0.84,0,0.0

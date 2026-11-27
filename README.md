@@ -56,6 +56,13 @@ git clone https://github.com/guestrin-lab/ACORN.git third_party/acorn
 git -C third_party/acorn checkout c259f11cdbec880671658eaa0d8747e2cc9de79d
 ```
 
+Install sift1M dataset into 'data/raw'. Ensure extracted files are stored in 'data/raw/sift'. Example Windows installation-- 
+'''
+curl.exe -O ftp://ftp.irisa.fr/local/texmex/corpus/sift.tar.gz\
+tar -zxvf sift.tar.gz
+'''
+
+
 ## Repository Structure
 
 - `configs/`: Experimental configurations.

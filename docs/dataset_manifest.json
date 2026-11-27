@@ -1,0 +1,88 @@
+{
+  "configuration": {
+    "benchmark": {
+      "num_threads": 1,
+      "repetitions": 5,
+      "warmup_queries": 10
+    },
+    "dataset": {
+      "dimension": 128,
+      "dtype": "float32",
+      "name": "sift1m",
+      "num_queries": 100,
+      "num_vectors": 10000
+    },
+    "evaluation": {
+      "split_seed": 43,
+      "tuning_fraction": 0.3
+    },
+    "experiment": {
+      "name": "filtered_ann_benchmark",
+      "seed": 42
+    },
+    "filters": {
+      "correlation_types": [
+        "uncorrelated",
+        "correlated"
+      ],
+      "local_neighborhood_size": 100,
+      "predicate": "numeric_threshold",
+      "selectivities": [
+        0.05,
+        0.25,
+        0.75
+      ]
+    },
+    "metadata": {
+      "kmeans_max_iter": 300,
+      "kmeans_n_init": 10,
+      "num_clusters": 20
+    },
+    "output": {
+      "figures": "results/figures/",
+      "raw_results": "results/raw/",
+      "summaries": "results/summaries/"
+    },
+    "search": {
+      "k": 10,
+      "local_neighborhood_size": 100,
+      "metric": "l2",
+      "target_recall": 0.95
+    },
+    "strategies": [
+      "prefilter",
+      "postfilter",
+      "acorn"
+    ]
+  },
+  "dataset": {
+    "name": "SIFT1M",
+    "source": "http://corpus-texmex.irisa.fr/"
+  },
+  "environment": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "python": "3.14.5",
+    "scikit_learn": "1.9.1"
+  },
+  "processed_files": {
+    "cluster_labels.npy": "44e5b4337432125d0769254563fea3498564dac6aa4a0afc3799ce528ca2e11f",
+    "filter_masks.npz": "077ab484b0897e08b96a1dd09f0c85bbd6a69d250268e0a324b3fb7d43d9b2b6",
+    "ground_truth_distances.npz": "a095e22bfc559b2e5c7e8fb8f3ceae6a4c9d6c0a248b97ca113f1fdfa90d0090",
+    "ground_truth_ids.npz": "5fffbb7a3e24fb96ec18682d82f98dff46e9ee675b5b5d2ab57e27f15d2d5e41",
+    "local_neighbors.npy": "abef0bdb89690681594d9d24f7456d2e510fc79c35e5c1ecccb7ec46853c402a",
+    "metadata_correlated.npy": "d224a28bc225783b28c1681bad83fdb342dbf11834e2c8245f48bdf047248c0c",
+    "metadata_uncorrelated.npy": "08a168e30ef04c318456f1a1558c9bffb389cb8ebaad190604de51693fe2f1d4",
+    "queries.npy": "9f7c6e6824daae4f658c96d7e80feb3b52937fcc14758f73f34d24338c0fbe96",
+    "query_features.csv": "bb8463d5d6cd75f7ab2af092a9254aa3065e3571c42b367b005d5a6f5700b80c",
+    "query_split.npz": "7aefa9ea9b7feafab77f2d5d71dbfe2c13c615d19c0cb96e30e3b2e2b87e4b45",
+    "sampled_query_ids.npy": "7490fd90accfc6e1e71d9c22b26df2e714fd45ecb0c7bad25e3d97d82f58e1d1",
+    "sampled_vector_ids.npy": "8985fed99fe99df45f535fc859e0f2ab90fb1c8b655c08213456ed7a3f67234a",
+    "vectors.npy": "3bf6cabf94fd527559e3bd41d3dff41d35327eb7bfb95b53dc7b2c48952f1c1d"
+  },
+  "raw_files": {
+    "sift_base.fvecs": "21f66e2975057b5728ba56de1c825bac4f4d89d596609ae985741c6242631816",
+    "sift_query.fvecs": "f7fc9be140accdfd64116c2fa2365ecdb69b8f084970c6b0532db5ff79ac8fdc"
+  }
+}

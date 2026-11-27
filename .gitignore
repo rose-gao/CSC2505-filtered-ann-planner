@@ -229,8 +229,6 @@ __pycache__/
 .vscode/
 
 data/raw/*
-data/processed/*
-results/raw/*
 
 third_party/acorn/
 build/
