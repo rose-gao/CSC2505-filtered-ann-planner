@@ -1,0 +1,7 @@
+strategy,filter_id,parameter_id,mean_recall,mean_latency_ms,failure_rate,target_recall,num_qualifying_strategies,selection_type
+prefilter,corr_005,prefilter_exact,1.0,0.08831333333333333,0.0,0.95,2,retrospective_workload_reference
+acorn,corr_025,acorn_m32_g12_b32_ef16,0.9533333333333334,0.036272,0.0,0.95,3,retrospective_workload_reference
+acorn,corr_075,acorn_m32_g12_b32_ef32,0.97,0.05811200000000002,0.0,0.95,3,retrospective_workload_reference
+acorn,uncorr_005,acorn_m32_g12_b32_ef16,0.9866666666666667,0.03553133333333333,0.0,0.95,3,retrospective_workload_reference
+acorn,uncorr_025,acorn_m32_g12_b32_ef16,0.98,0.038256,0.0,0.95,3,retrospective_workload_reference
+acorn,uncorr_075,acorn_m32_g12_b32_ef16,0.95,0.042542666666666666,0.0,0.95,3,retrospective_workload_reference

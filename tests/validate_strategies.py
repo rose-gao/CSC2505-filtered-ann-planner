@@ -517,7 +517,11 @@ def main():
 
     summary = summarize_results(results)
 
-    summary_dir = ROOT / config["output"]["summaries"]
+    summary_dir = (
+    ROOT
+    / config["output"]["summaries"]
+    / "validation"
+)
 
     summary_dir.mkdir(parents=True, exist_ok=True)
 

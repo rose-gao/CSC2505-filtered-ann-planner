@@ -20,14 +20,14 @@ from src.tuning import (
     select_best_parameters,
 )
 
-from scripts.tune_parameters import (
+from scripts.tuning.tune_parameters import (
     execute_tuning_plan,
     validate_tuning_results,
     print_tuning_plan,
 )
 
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 
 KEY_COLUMNS = [
     "strategy",
@@ -452,7 +452,7 @@ def main():
     raw_dir = ROOT / data.config["output"]["raw_results"]
 
     summary_dir = (
-        ROOT / data.config["output"]["summaries"]
+        ROOT / data.config["output"]["summaries"] / "tuning"
     )
 
     initial_summary = load_initial_summary(

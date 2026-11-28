@@ -6,7 +6,7 @@ import pandas as pd
 import pytest
 import yaml
 
-from scripts.confirm_parameters import (
+from scripts.tuning.confirm_parameters import (
     build_confirmation_plan,
     combine_confirmation_summaries,
     evaluate_acorn_graphs,

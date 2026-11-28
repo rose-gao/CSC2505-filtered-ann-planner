@@ -1,0 +1,148 @@
+{
+  "experiment": "filtered_ann_benchmark",
+  "created_at_utc": "2026-11-28T17:17:13.440711+00:00",
+  "parameter_status": "frozen",
+  "split": "evaluation",
+  "dataset": {
+    "num_vectors": 10000,
+    "dimension": 128,
+    "num_queries": 100,
+    "dtype": "float32"
+  },
+  "evaluation": {
+    "num_tuning_queries": 30,
+    "num_evaluation_queries": 70,
+    "evaluation_query_ids": [
+      0,
+      2,
+      4,
+      7,
+      9,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      34,
+      36,
+      37,
+      38,
+      40,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      54,
+      56,
+      58,
+      59,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      71,
+      72,
+      73,
+      74,
+      75,
+      79,
+      80,
+      81,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      94,
+      97,
+      98
+    ],
+    "num_configurations": 18,
+    "target_recall": 0.95,
+    "k": 10
+  },
+  "benchmark": {
+    "num_threads": 1,
+    "warmup_queries": 10,
+    "repetitions": 5,
+    "total_runtime_seconds": 26.51039899999978,
+    "latency_scope": "mask_based_search",
+    "configuration_order": "strategy_then_filter_sorted",
+    "index_construction_included": false,
+    "predicate_evaluation_included": false,
+    "planner_overhead_included": false
+  },
+  "acorn_graph_parameters": {
+    "M": 32,
+    "gamma": 12,
+    "M_beta": 32
+  },
+  "environment": {
+    "platform": "Windows-10-10.0.19045-SP0",
+    "processor": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD",
+    "python": "3.14.5 (tags/v3.14.5:5607950, May 10 2026, 10:43:50) [MSC v.1944 64 bit (AMD64)]",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "faiss": "1.16.0"
+  },
+  "provenance": {
+    "frozen_parameters_sha256": "27b21f9400aac1fee00d466eb273b8212e9eba2589adcca078e5607a836fbf3e",
+    "experiment_config_sha256": "a257cb21ee46e102911b1b6bd480960d0133210ebbea2b267cad037317410c42",
+    "inputs": {
+      "C:\\Users\\pinka\\Desktop\\School\\CSC2508\\CSC2505-filtered-ann-planner\\data\\processed\\vectors.npy": "3bf6cabf94fd527559e3bd41d3dff41d35327eb7bfb95b53dc7b2c48952f1c1d",
+      "C:\\Users\\pinka\\Desktop\\School\\CSC2508\\CSC2505-filtered-ann-planner\\data\\processed\\queries.npy": "9f7c6e6824daae4f658c96d7e80feb3b52937fcc14758f73f34d24338c0fbe96",
+      "C:\\Users\\pinka\\Desktop\\School\\CSC2508\\CSC2505-filtered-ann-planner\\data\\processed\\metadata_correlated.npy": "d224a28bc225783b28c1681bad83fdb342dbf11834e2c8245f48bdf047248c0c",
+      "C:\\Users\\pinka\\Desktop\\School\\CSC2508\\CSC2505-filtered-ann-planner\\data\\processed\\metadata_uncorrelated.npy": "08a168e30ef04c318456f1a1558c9bffb389cb8ebaad190604de51693fe2f1d4",
+      "C:\\Users\\pinka\\Desktop\\School\\CSC2508\\CSC2505-filtered-ann-planner\\data\\processed\\filter_masks.npz": "077ab484b0897e08b96a1dd09f0c85bbd6a69d250268e0a324b3fb7d43d9b2b6",
+      "C:\\Users\\pinka\\Desktop\\School\\CSC2508\\CSC2505-filtered-ann-planner\\data\\processed\\ground_truth_ids.npz": "5fffbb7a3e24fb96ec18682d82f98dff46e9ee675b5b5d2ab57e27f15d2d5e41",
+      "C:\\Users\\pinka\\Desktop\\School\\CSC2508\\CSC2505-filtered-ann-planner\\data\\processed\\query_features.csv": "bb8463d5d6cd75f7ab2af092a9254aa3065e3571c42b367b005d5a6f5700b80c",
+      "C:\\Users\\pinka\\Desktop\\School\\CSC2508\\CSC2505-filtered-ann-planner\\data\\processed\\query_split.npz": "7aefa9ea9b7feafab77f2d5d71dbfe2c13c615d19c0cb96e30e3b2e2b87e4b45",
+      "C:\\Users\\pinka\\Desktop\\School\\CSC2508\\CSC2505-filtered-ann-planner\\third_party\\acorn\\build\\acorn_benchmark.exe": "68ddc5a268547fd7b648dcffa482c323a066413ed3221e1e35f98b42389f5793"
+    }
+  },
+  "outputs": {
+    "raw_results": {
+      "path": "results\\raw\\experiment_results.csv",
+      "sha256": "300eb38d8f41d9724cb963e0d3d9527b653acace24ed3397255375222c801bce"
+    },
+    "query_summary": {
+      "path": "results\\summaries\\query_level_summary.csv",
+      "sha256": "6e9b661c3fe7e370e23a7f339c1eeddb2c728bb6c0ee8ac7dacfee64eb59c68a"
+    },
+    "configuration_summary": {
+      "path": "results\\summaries\\experiment_summary.csv",
+      "sha256": "aea01a0e40318f571be29980467776d378e3b0363536f5cba7d813304728e162"
+    },
+    "workload_reference": {
+      "path": "results\\summaries\\workload_selection_reference.csv",
+      "sha256": "1c18fc466c263fd9200f135932844ee67195d971ee6f8b38a2698513b41991d3"
+    }
+  }
+}

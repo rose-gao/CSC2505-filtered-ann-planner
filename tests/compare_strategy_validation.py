@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from scripts.validate_strategies import (
+from tests.validate_strategies import (
     summarize_results,
 )
 
@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def main():
 
     raw_dir = ROOT / "results" / "raw"
-    summary_dir = ROOT / "results" / "summaries"
+    summary_dir = ROOT / "results" / "summaries" / "validation"
 
     baseline = pd.read_csv(
         raw_dir / "strategy_validation.csv"

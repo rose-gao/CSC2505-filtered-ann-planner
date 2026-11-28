@@ -1,0 +1,6 @@
+policy,policy_type,num_workloads,mean_recall,mean_latency_ms,mean_failure_rate,min_workload_recall,num_workloads_meeting_target,speedup_vs_prefilter,meets_aggregate_target,meets_all_workload_targets
+Always Prefilter,fixed_strategy,6,1.0,0.9448331428571427,0.0,1.0,6,1.0,True,True
+Always Postfilter,fixed_strategy,6,0.9785714285714286,3.3676581428571435,0.059523809523809514,0.9400000000000002,5,0.2805608831944979,True,False
+Always ACORN,fixed_strategy,6,0.8985714285714285,0.049765047619047625,0.0,0.58,3,18.985878403852,False,False
+Tuning-derived rule,offline_tuning_policy,6,0.9685714285714285,0.04866033333333333,0.0,0.9371428571428572,4,19.41690650544542,True,False
+Held-out reference,retrospective_reference,6,0.987142857142857,0.16577799999999998,0.0,0.97,6,5.699387993926472,True,True

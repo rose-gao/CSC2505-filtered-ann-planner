@@ -12,18 +12,18 @@ from src.benchmark import (
 
 from src.tuning import select_best_parameters
 
-from scripts.tune_parameters import (
+from scripts.tuning.tune_parameters import (
     execute_tuning_plan,
     print_tuning_plan,
 )
 
-from scripts.refine_parameters import (
+from scripts.tuning.refine_parameters import (
     summarize_refinement,
     validate_no_overlap,
 )
 
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 
 KEY_COLUMNS = [
     "strategy",
@@ -383,9 +383,13 @@ def main():
         ROOT / data.config["output"]["raw_results"]
     )
 
-    summary_dir = (
-        ROOT / data.config["output"]["summaries"]
+    summary_root = (
+        ROOT
+        / data.config["output"]["summaries"]
     )
+
+    summary_dir = summary_root / "tuning"
+    
 
     previous_summary = load_previous_summary(
         data,
@@ -517,7 +521,7 @@ def main():
     )
 
     selected.to_csv(
-        summary_dir / "consistent_selected_parameters.csv",
+        summary_root / "consistent_selected_parameters.csv",
         index=False,
     )
 

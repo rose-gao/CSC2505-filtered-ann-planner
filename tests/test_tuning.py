@@ -11,7 +11,7 @@ from src.tuning import (
     attach_configuration_metadata,
 )
 
-from scripts.tune_parameters import (
+from scripts.tuning.tune_parameters import (
     build_tuning_plan,
     validate_tuning_results,
 )

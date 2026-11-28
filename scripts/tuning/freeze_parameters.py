@@ -21,14 +21,14 @@ from src.metrics import (
 
 from src.tuning import attach_configuration_metadata
 
-from scripts.tune_parameters import (
+from scripts.tuning.tune_parameters import (
     execute_tuning_plan,
     validate_tuning_results,
     print_tuning_plan,
 )
 
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 
 KEY_COLUMNS = [
     "strategy",
@@ -312,6 +312,13 @@ def run_confirmation(
 
     raw_dir.mkdir(parents=True, exist_ok=True)
     summary_dir.mkdir(parents=True, exist_ok=True)
+    
+    tuning_summary_dir = summary_dir / "tuning"
+
+    tuning_summary_dir.mkdir(
+        parents=True,
+        exist_ok=True,
+    )
 
     results.to_csv(
         raw_dir / "final_parameter_validation.csv",
@@ -319,7 +326,7 @@ def run_confirmation(
     )
 
     query_summary.to_csv(
-        summary_dir / "final_parameter_validation_queries.csv",
+        tuning_summary_dir / "final_parameter_validation_queries.csv",
         index=False,
     )
 

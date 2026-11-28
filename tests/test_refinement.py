@@ -7,7 +7,7 @@ import pandas as pd
 import pytest
 import yaml
 
-from scripts.refine_parameters import (
+from scripts.tuning.refine_parameters import (
     build_refinement_plan,
     validate_no_overlap,
     combine_candidate_summaries,

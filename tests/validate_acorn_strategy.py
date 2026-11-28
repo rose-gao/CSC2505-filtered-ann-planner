@@ -12,7 +12,7 @@ from src.metrics import (
 
 from src.strategies.acorn import ACORNStrategy
 
-from scripts.validate_strategies import (
+from tests.validate_strategies import (
     load_npz,
     validate_result,
     summarize_results,
@@ -536,7 +536,7 @@ def main():
     )
 
     summary_dir = (
-        ROOT / config["output"]["summaries"]
+        ROOT / config["output"]["summaries"] / "validation"
     )
 
     summary_dir.mkdir(

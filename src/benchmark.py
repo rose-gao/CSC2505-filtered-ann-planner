@@ -20,7 +20,7 @@ from src.strategies.prefilter import PrefilterStrategy
 from src.strategies.postfilter import PostfilterStrategy
 from src.strategies.acorn import ACORNStrategy
 
-from scripts.validate_strategies import (
+from src.validation import (
     load_npz,
     validate_result,
 )

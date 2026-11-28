@@ -140,7 +140,7 @@ def main():
 
     # Save validation artifacts separately from final results.
     raw_dir = ROOT / data.config["output"]["raw_results"]
-    summary_dir = ROOT / data.config["output"]["summaries"]
+    summary_dir = ROOT / data.config["output"]["summaries"] / "validation"
 
     raw_dir.mkdir(parents=True, exist_ok=True)
     summary_dir.mkdir(parents=True, exist_ok=True)

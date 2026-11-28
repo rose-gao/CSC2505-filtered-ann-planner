@@ -25,7 +25,7 @@ from src.tuning import (
 )
 
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 
 
 def build_tuning_plan(data) -> list[dict]:
@@ -494,7 +494,7 @@ def main():
     raw_dir = ROOT / data.config["output"]["raw_results"]
 
     summary_dir = (
-        ROOT / data.config["output"]["summaries"]
+        ROOT / data.config["output"]["summaries"] / "tuning"
     )
 
     raw_dir.mkdir(parents=True, exist_ok=True)

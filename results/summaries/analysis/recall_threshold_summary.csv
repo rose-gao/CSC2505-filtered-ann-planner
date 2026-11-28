@@ -1,0 +1,5 @@
+target_recall,num_workloads,mean_recall,mean_latency_ms,mean_failure_rate,prefilter_wins,postfilter_wins,acorn_wins
+0.95,6,0.987142857142857,0.16577799999999998,0.0,2,1,3
+0.98,6,0.9921428571428571,0.23757390476190476,0.0,2,2,2
+0.99,6,1.0,0.6904533333333335,0.0,5,1,0
+1.0,6,1.0,0.6904533333333335,0.0,5,1,0
