@@ -32,11 +32,11 @@ Investigate whether choosing a filtered approximate nearest-neighbor (ANN) searc
 
 ### Repository and implementation plan
 
--   Python handles data preparation, standard FAISS baselines, experiment orchestration and analysis. ACORN uses a modified FAISS implementation in C++; the proposed integration is a batched C++ executable called from Python, with search latency measured inside C++.
--   `configs/experiment.yaml` stores experimental settings; `src/` contains implementation modules; `scripts/` contains runnable pipelines; `tests/` contains unit tests; `docs/` contains design notes; `results/` contains measurements and summaries.
--   Keep raw and generated datasets, virtual environments and the external ACORN checkout out of Git. Record the ACORN commit and build instructions when integration is complete. Track code, configuration, documentation and small result summaries.
+-   Python handles data preparation, standard FAISS baselines, experiment orchestration and analysis. ACORN uses a modified FAISS implementation in C++; the integration uses a batched C++ executable called from Python, with search latency measured inside C++.
+-   `configs/experiment.yaml` stores experimental settings; `src/` contains implementation modules; `scripts/` contains runnable pipelines, with tuning scripts grouped under `scripts/tuning/`; `tests/` contains unit tests and standalone validation scripts; `docs/` contains design notes; `results/` contains measurements and summaries.
+-   Keep raw and generated datasets, virtual environments and generated ACORN build artifacts out of Git. Retain the patched ACORN source in `third_party/acorn/`; its upstream commit and build instructions are recorded in `filtering_strategies.md`. Track code, configuration, documentation and small result summaries.
 -   Use internal database row IDs (0--9,999) consistently across vectors, metadata, masks and search results. Preserve original SIFT IDs separately.
--   Planned benchmarking: CPU, consistent thread settings, warmups and repeated measurements; exclude index construction, file loading, ground truth and logging from search latency. Account for predicate processing and planner overhead; distinguish precomputed-mask search timing from end-to-end timing if needed. Final timing settings and ACORN integration remain to be verified in later steps.
+-   Final benchmarking: CPU, one thread, 10 warmup searches per configuration and five measured repetitions per query; exclude index construction, file loading, ground truth and logging from search latency. The completed benchmarks use precomputed masks and exclude predicate processing and planner overhead. These costs must be accounted for separately in planner evaluation.
 
 ## 2. Dataset, filters, queries and ground truth
 
@@ -150,7 +150,7 @@ There are 83 zero-local cases out of 300 correlated query--filter cases, compare
 
 ### 2.6 Reproducibility and handoff
 
-The complete pipeline runs from the repository root:
+The dataset preparation pipeline runs from the repository root (only regenerate data when necessary; preserve the original experimental inputs and manifests for the completed benchmarks):
 
 ``` powershell
 python -m scripts.prepare_data
@@ -191,5 +191,5 @@ A fixed query-level split uses seed 43: 30 tuning queries (180 filter cases) and
 
 -   One small SIFT1M subset, 100 queries, one synthetic metadata realization per condition and one nested threshold family. Findings characterize this workload rather than all vector databases or real metadata distributions.
 -   The workload summaries use all 100 queries for descriptive analysis; do not use held-out strategy performance to tune parameters.
--   No search-strategy latency or approximate recall results yet. ACORN build/integration and final benchmarking settings remain pending verification.
--   Steps 1 and 2 are ready for Step 3 (prefiltering and postfiltering). Confirm the repository commit/push and reference manifest are available to both partners; these Git actions were not independently verified here.
+-   Search-strategy implementation, parameter tuning and held-out benchmarking are complete; see `filtering_strategies.md` and `experimental_benchmarking.md` for details.
+-   Steps 1–5 are complete with respect to implementation and experimental runs. Adaptive planner evaluation remains pending. Confirm the repository commit/push and reference manifest are available to both partners; these Git actions were not independently verified here.

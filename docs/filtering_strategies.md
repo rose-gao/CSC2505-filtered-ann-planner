@@ -88,7 +88,7 @@ The strategy does not perform adaptive retries, automatically increase the candi
 | Candidate count | 200 |
 | Final result count | 10 |
 
-These parameters are provisional and will be tuned during subsequent experiments.
+These are the initial parameters used for preliminary validation. Final tuned parameters are frozen in `configs/tuned_parameters.yaml`.
 
 Construction parameters require rebuilding the index when changed. Query-time parameters can be updated through `set_search_parameters()` without reconstructing the graph.
 
@@ -138,7 +138,7 @@ Unit tests are provided in:
 
 The tests cover filtered retrieval correctness, database ID validity, metadata eligibility, distance calculations, distance ordering, incomplete results, empty filters, invalid inputs, HNSW parameter updates, recall calculation, failure detection, and latency conversion.
 
-Real dataset validation is performed by `scripts/validate_strategies.py`.
+Real dataset validation is performed by `tests/validate_strategies.py`.
 
 Every measured search result is checked for:
 
@@ -204,14 +204,14 @@ From the repository root, execute:
 
 `python -m pytest tests/ -v`
 
-`python -m scripts.validate_strategies`
+`python -m tests.validate_strategies`
 
 The validation script reads the existing prepared dataset artifacts without regenerating them.
 
 Results are saved to:
 
 - `results/raw/strategy_validation.csv`
-- `results/summaries/strategy_validation_summary.csv`
+- `results/summaries/validation/strategy_validation_summary.csv`
 
 ## 10. Limitations and Future Work
 
@@ -219,16 +219,16 @@ These measurements are preliminary tuning-set diagnostics rather than final expe
 
 The main limitations are:
 
-- HNSW parameters have not yet been tuned.
+- HNSW parameters were untuned during these preliminary measurements.
 - Only one measured execution is performed per query and configuration.
 - Fixed execution order may introduce caching or execution-order effects.
 - Predicate-mask generation and planner overhead are excluded.
 - Numerical-library thread settings beyond FAISS have not been explicitly controlled.
 - Latency comparisons are not necessarily performed at matched recall.
 - Exact local selectivity is available only as an offline diagnostic and must not be used directly by the runtime planner.
-- Held-out evaluation has not yet been performed.
+- Held-out queries were not searched during preliminary validation.
 
-ACORN integration and validation are described below. Subsequent work will tune search parameters, perform repeated benchmarking, and evaluate adaptive strategy selection using the held-out query set.
+ACORN integration and validation are described below. Parameter tuning and repeated held-out benchmarking have since been completed; see `experimental_benchmarking.md`. Adaptive planner evaluation remains pending.
 
 ## 11. ACORN: Native Windows Build
 
@@ -363,9 +363,10 @@ Add the following under `strategy_parameters` in `configs/experiment.yaml` (alre
 | `tests/validate_acorn_executable.py` | Direct executable validation using synthetic binary inputs. |
 | `tests/validate_acorn_adapter.py` | End-to-end synthetic validation through the Python adapter. |
 | `tests/test_acorn.py` | Pytest correctness, parser, failure-handling and native integration tests. |
-| `scripts/validate_acorn_strategy.py` | SIFT tuning-set validation and ACORN metrics. |
-| `scripts/compare_strategy_validation.py` | Check workload agreement and combine ACORN and baseline results. |
-| `scripts/validate_strategies.py` | Existing baseline validation; provides shared loading, independent result checks and summary utilities. |
+| `tests/validate_acorn_strategy.py` | SIFT tuning-set validation and ACORN metrics. |
+| `tests/compare_strategy_validation.py` | Check workload agreement and combine ACORN and baseline results. |
+| `tests/validate_strategies.py` | Preliminary baseline validation. |
+| `src/validation.py` | Shared `load_npz()`, `validate_result()` and `summarize_results()` utilities. |
 
 ## 13. ACORN Correctness Validation
 
@@ -412,7 +413,7 @@ ACORN achieved perfect recall on all 30 queries in five of six configurations. A
 
 The main exception was `corr_005`, where ACORN achieved mean recall 0.52 despite returning ten eligible results for every query. The raw CSV shows 15 queries with perfect recall, 12 with zero recall, two with recall 0.1 and one with recall 0.4. This is a retrieval-quality issue rather than an incomplete-result or eligibility failure.
 
-Mean exact local selectivity for this configuration was 4.27%; its Pearson correlation with ACORN recall was approximately +0.151 (weak positive association, n=30). Exact local selectivity measures eligibility among the 100 exact unfiltered nearest neighbors. These observations suggest that local selectivity alone may not explain retrieval quality. Restricted graph reachability or traversal into a suboptimal region is a possible explanation, not an established cause. Investigate search breadth and graph parameters during tuning; if the issue persists, investigate the native graph implementation.
+Mean exact local selectivity for this configuration was 4.27%; its Pearson correlation with ACORN recall was approximately +0.151 (weak positive association, n=30). Exact local selectivity measures eligibility among the 100 exact unfiltered nearest neighbors. These observations suggest that local selectivity alone may not explain retrieval quality. Restricted graph reachability or traversal into a suboptimal region is a possible explanation, not an established cause. Subsequent tuning explored search breadth and graph parameters. Under the selected common graph configuration, mean recall remained 0.52 on tuning queries and reached 0.58 on held-out queries; the underlying cause remains unverified.
 
 ### 14.4. Comparison and planner implications
 
@@ -429,7 +430,7 @@ The following table illustrates the fastest strategy meeting mean recall >= 0.95
 
 At 5% selectivity, exact prefiltering is fast because only 500 vectors are eligible. At higher selectivities, approximate graph search becomes more attractive. ACORN improves correlated 25% recall from 0.6333 to 1.0 and is about 3.33 times faster than prefiltering in that condition. At correlated 75%, it achieves perfect recall with approximately 13.18 times lower mean latency than prefiltering (prefilter latency divided by ACORN latency). These are preliminary ratios, not final speedup claims.
 
-Each strategy is selected in two configurations under the illustrative rule. This motivates adaptive selection, but the small difference between ACORN and postfiltering at uncorrelated 75% is not enough to establish a reliable winner. Tuning may change these choices.
+Each strategy is selected in two configurations under the illustrative rule. This motivates adaptive selection, but the small difference between ACORN and postfiltering at uncorrelated 75% is not enough to establish a reliable winner. Subsequent tuning and held-out evaluation changed these choices; see `experimental_benchmarking.md`.
 
 ## 15. Reproduce ACORN Validation and Locate Results
 
@@ -440,12 +441,12 @@ python -m tests.validate_acorn_executable
 python -m tests.validate_acorn_adapter
 python -m pytest tests/test_acorn.py -v
 python -m pytest tests/ -q
-python -m scripts.validate_strategies
-python -m scripts.validate_acorn_strategy
-python -m scripts.compare_strategy_validation
+python -m tests.validate_strategies
+python -m tests.validate_acorn_strategy
+python -m tests.compare_strategy_validation
 ```
 
-The last three commands regenerate the preliminary baseline, ACORN and combined measurements. If the original baseline CSVs are already present, the baseline command can be omitted to reproduce the original comparison. Preserve existing CSVs before rerunning if the original measurements are needed. Expect 180 ACORN measured searches, six ACORN configurations, 540 combined measured searches and 18 combined configurations. Latencies will vary across runs and machines. The comparison script currently assumes the default `results/raw/` and `results/summaries/` directories.
+The last three commands regenerate the preliminary baseline, ACORN and combined measurements. If the original baseline CSVs are already present, the baseline command can be omitted to reproduce the original comparison. Preserve existing CSVs before rerunning if the original measurements are needed. Expect 180 ACORN measured searches, six ACORN configurations, 540 combined measured searches and 18 combined configurations. Latencies will vary across runs and machines. The comparison script currently assumes the default `results/raw/` and `results/summaries/validation/` directories.
 
 ### 15.1. CSV outputs
 
@@ -456,22 +457,22 @@ The last three commands regenerate the preliminary baseline, ACORN and combined 
 | `data/processed/query_features.csv` | Prepared query/filter features, including global and exact local selectivity. Used for offline analysis, not as a source of exact runtime planner features. |
 | `results/summaries/workload_summary.csv` | Prepared workload-level summary of filter and local-selectivity characteristics. |
 | `results/raw/strategy_validation.csv` | Original prefilter/postfilter measurements: 360 rows, 13 columns. |
-| `results/summaries/strategy_validation_summary.csv` | Aggregated baseline measurements: 12 strategy/filter rows. |
+| `results/summaries/validation/strategy_validation_summary.csv` | Aggregated baseline measurements: 12 strategy/filter rows. |
 | `results/raw/acorn_validation.csv` | ACORN measurements: 180 rows, 17 columns, including graph parameters. |
-| `results/summaries/acorn_validation_summary.csv` | Six ACORN configuration rows, including parameters and target-recall indicator. |
+| `results/summaries/validation/acorn_validation_summary.csv` | Six ACORN configuration rows, including parameters and target-recall indicator. |
 | `results/raw/combined_strategy_validation.csv` | Concatenated baseline and ACORN records: 540 rows; strategy-specific fields may be blank when not applicable. |
-| `results/summaries/combined_strategy_validation_summary.csv` | 18 strategy/filter rows, 14 columns; convenient for preliminary comparisons and plots. |
+| `results/summaries/validation/combined_strategy_validation_summary.csv` | 18 strategy/filter rows, 14 columns; convenient for preliminary comparisons and plots. |
 
 The permanent raw validation files contain query/filter identifiers, strategy, correlation type, global and exact local selectivity, k, recall, latency, number of returned results, incomplete-result indicator and applicable search parameters. ACORN additionally records M, gamma, M_beta and efConstruction. These files contain metrics, not the full returned neighbor lists. The summary files report query counts, mean/minimum recall, mean/median/P95 latency, failure rate/count, mean result count and mean exact local selectivity. The ACORN-only summary also records its parameters and whether mean recall meets the target. The combined summary does not retain those extra parameter columns; consult the raw files and configuration for parameter details.
 
 ## 16. Remaining Limitations and Next Steps
 
-- These are untuned, single-repetition measurements on 30 tuning queries. Formal benchmarking should use the planned five repetitions and held-out evaluation after tuning is finalized.
+- These are untuned, single-repetition measurements on 30 tuning queries. Formal benchmarking subsequently used five repetitions and held-out evaluation after parameter freezing.
 - The baseline and ACORN measurements were collected in separate sessions. Use the same designated machine and controlled execution protocol for final comparisons; record compiler, library versions, CPU and thread settings. The generic native build and Python FAISS package may differ in SIMD/compiler optimization.
 - Timings use precomputed masks. Python baselines time their search methods, while ACORN times the native search call only. Neither includes predicate generation or planner overhead; ACORN additionally excludes subprocess startup, serialization and parsing. Do not describe these measurements as end-to-end latency.
 - The batch adapter rebuilds its graph per invocation. A persistent native interface or equivalent index reuse mechanism is needed for genuine online adaptive planner latency measurements. Offline grouping of queries is useful but is not equivalent to online execution.
 - Exact local selectivity is an offline diagnostic; the planner must estimate it from information available at query time and account for estimation cost.
-- Investigate the low `corr_005` recall during tuning. Preserve the distinction between incomplete results and inaccurate results. Do not assume that higher search breadth alone will resolve the issue.
+- Low `corr_005` recall persisted under the selected common graph after tuning. Preserve the distinction between incomplete results and inaccurate results; increasing search breadth alone did not resolve the issue in the tested configuration.
 - Verify the final upstream patch list and native test execution on the partner's machine. The Windows build was validated on the original development machine, not independently on a clean installation.
 
-Step 4 implementation and preliminary validation are complete. The next stage is parameter tuning, followed by controlled repeated benchmarking and adaptive planner evaluation.
+Step 4 implementation and preliminary validation are complete. Step 5 parameter tuning, freezing and held-out benchmarking are also complete; see `experimental_benchmarking.md`. Adaptive planner evaluation remains pending.
