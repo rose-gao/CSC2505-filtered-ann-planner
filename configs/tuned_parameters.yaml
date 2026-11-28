@@ -1,0 +1,325 @@
+status: frozen
+selection_scope: per_filter
+selection_objective: minimize_mean_latency
+target_recall: 0.95
+selection_split: tuning
+num_tuning_queries: 30
+tuning_query_ids:
+- 1
+- 3
+- 5
+- 6
+- 8
+- 10
+- 23
+- 24
+- 25
+- 26
+- 33
+- 35
+- 39
+- 41
+- 53
+- 55
+- 57
+- 60
+- 70
+- 76
+- 77
+- 78
+- 82
+- 83
+- 91
+- 92
+- 93
+- 95
+- 96
+- 99
+num_evaluation_queries: 70
+acorn_graph_policy: common_graph_parameters
+acorn_graph_parameters:
+  M: 32
+  gamma: 12
+  M_beta: 32
+selection_source: results/summaries/consistent_selected_parameters.csv
+confirmation_source: results/summaries/final_parameter_validation_summary.csv
+provenance:
+  selection_sha256: 9a8b4181a1f737094be346aca88e524c4af2eda145d04c8d8e5f9ec9ef5fcd3e
+  confirmation_raw_sha256: 4f80bf6026bde21680b85cb0496c94b24881b134eddcee02c95784e101a49d82
+  confirmation_summary_sha256: 8e71c9e509797ff943fef18d50d14e30b7ea7ea8fbd2c6c8d4449f050007367c
+  experiment_config_sha256: a257cb21ee46e102911b1b6bd480960d0133210ebbea2b267cad037317410c42
+frozen_at_utc: '2026-11-28T17:12:24.659984+00:00'
+configurations:
+  acorn:
+    corr_005:
+      parameter_id: acorn_m32_g12_b32_ef64
+      parameters:
+        M: 32
+        gamma: 12
+        M_beta: 32
+        ef_search: 64
+        executable: third_party/acorn/build/acorn_benchmark.exe
+        runtime_bin_dir: C:/msys64/ucrt64/bin
+        timeout_seconds: 600
+      tuning_mean_recall: 0.52
+      tuning_mean_latency_ms: 0.08354266666666667
+      tuning_p95_latency_ms: 0.08841
+      tuning_failure_rate: 0.0
+      meets_target_recall: false
+      selection_reason: highest_recall_fallback
+      original_selection_mean_recall: 0.52
+      original_selection_mean_latency_ms: 0.08650666666666666
+    corr_025:
+      parameter_id: acorn_m32_g12_b32_ef16
+      parameters:
+        M: 32
+        gamma: 12
+        M_beta: 32
+        ef_search: 16
+        executable: third_party/acorn/build/acorn_benchmark.exe
+        runtime_bin_dir: C:/msys64/ucrt64/bin
+        timeout_seconds: 600
+      tuning_mean_recall: 0.9533333333333334
+      tuning_mean_latency_ms: 0.036272
+      tuning_p95_latency_ms: 0.041664999999999994
+      tuning_failure_rate: 0.0
+      meets_target_recall: true
+      selection_reason: minimum_latency_at_target
+      original_selection_mean_recall: 0.9533333333333334
+      original_selection_mean_latency_ms: 0.03653666666666667
+    corr_075:
+      parameter_id: acorn_m32_g12_b32_ef32
+      parameters:
+        M: 32
+        gamma: 12
+        M_beta: 32
+        ef_search: 32
+        executable: third_party/acorn/build/acorn_benchmark.exe
+        runtime_bin_dir: C:/msys64/ucrt64/bin
+        timeout_seconds: 600
+      tuning_mean_recall: 0.97
+      tuning_mean_latency_ms: 0.05811200000000002
+      tuning_p95_latency_ms: 0.0704
+      tuning_failure_rate: 0.0
+      meets_target_recall: true
+      selection_reason: minimum_latency_at_target
+      original_selection_mean_recall: 0.97
+      original_selection_mean_latency_ms: 0.056729333333333326
+    uncorr_005:
+      parameter_id: acorn_m32_g12_b32_ef16
+      parameters:
+        M: 32
+        gamma: 12
+        M_beta: 32
+        ef_search: 16
+        executable: third_party/acorn/build/acorn_benchmark.exe
+        runtime_bin_dir: C:/msys64/ucrt64/bin
+        timeout_seconds: 600
+      tuning_mean_recall: 0.9866666666666667
+      tuning_mean_latency_ms: 0.03553133333333333
+      tuning_p95_latency_ms: 0.043
+      tuning_failure_rate: 0.0
+      meets_target_recall: true
+      selection_reason: minimum_latency_at_target
+      original_selection_mean_recall: 0.9866666666666667
+      original_selection_mean_latency_ms: 0.03931333333333333
+    uncorr_025:
+      parameter_id: acorn_m32_g12_b32_ef16
+      parameters:
+        M: 32
+        gamma: 12
+        M_beta: 32
+        ef_search: 16
+        executable: third_party/acorn/build/acorn_benchmark.exe
+        runtime_bin_dir: C:/msys64/ucrt64/bin
+        timeout_seconds: 600
+      tuning_mean_recall: 0.98
+      tuning_mean_latency_ms: 0.038256
+      tuning_p95_latency_ms: 0.0435
+      tuning_failure_rate: 0.0
+      meets_target_recall: true
+      selection_reason: minimum_latency_at_target
+      original_selection_mean_recall: 0.98
+      original_selection_mean_latency_ms: 0.038267333333333334
+    uncorr_075:
+      parameter_id: acorn_m32_g12_b32_ef16
+      parameters:
+        M: 32
+        gamma: 12
+        M_beta: 32
+        ef_search: 16
+        executable: third_party/acorn/build/acorn_benchmark.exe
+        runtime_bin_dir: C:/msys64/ucrt64/bin
+        timeout_seconds: 600
+      tuning_mean_recall: 0.95
+      tuning_mean_latency_ms: 0.042542666666666666
+      tuning_p95_latency_ms: 0.058939999999999985
+      tuning_failure_rate: 0.0
+      meets_target_recall: true
+      selection_reason: minimum_latency_at_target
+      original_selection_mean_recall: 0.95
+      original_selection_mean_latency_ms: 0.03680666666666667
+  postfilter:
+    corr_005:
+      parameter_id: post_m32_efc200_ef4096_c4000
+      parameters:
+        M: 32
+        ef_construction: 200
+        ef_search: 4096
+        candidate_count: 4000
+      tuning_mean_recall: 0.9666666666666667
+      tuning_mean_latency_ms: 14.785018666666668
+      tuning_p95_latency_ms: 15.568954999999999
+      tuning_failure_rate: 0.1
+      meets_target_recall: true
+      selection_reason: minimum_latency_at_target
+      original_selection_mean_recall: 0.9666666666666667
+      original_selection_mean_latency_ms: 14.866508
+    corr_025:
+      parameter_id: post_m32_efc200_ef2048_c2000
+      parameters:
+        M: 32
+        ef_construction: 200
+        ef_search: 2048
+        candidate_count: 2000
+      tuning_mean_recall: 0.9733333333333334
+      tuning_mean_latency_ms: 4.278134666666666
+      tuning_p95_latency_ms: 4.441405
+      tuning_failure_rate: 0.03333333333333333
+      meets_target_recall: true
+      selection_reason: minimum_latency_at_target
+      original_selection_mean_recall: 0.9733333333333334
+      original_selection_mean_latency_ms: 4.283147333333333
+    corr_075:
+      parameter_id: post_m32_efc200_ef512_c500
+      parameters:
+        M: 32
+        ef_construction: 200
+        ef_search: 512
+        candidate_count: 500
+      tuning_mean_recall: 1.0
+      tuning_mean_latency_ms: 0.4858006666666667
+      tuning_p95_latency_ms: 0.518195
+      tuning_failure_rate: 0.0
+      meets_target_recall: true
+      selection_reason: minimum_latency_at_target
+      original_selection_mean_recall: 1.0
+      original_selection_mean_latency_ms: 0.5304553333333333
+    uncorr_005:
+      parameter_id: post_m32_efc200_ef512_c500
+      parameters:
+        M: 32
+        ef_construction: 200
+        ef_search: 512
+        candidate_count: 500
+      tuning_mean_recall: 1.0
+      tuning_mean_latency_ms: 0.4831533333333333
+      tuning_p95_latency_ms: 0.5122
+      tuning_failure_rate: 0.0
+      meets_target_recall: true
+      selection_reason: minimum_latency_at_target
+      original_selection_mean_recall: 1.0
+      original_selection_mean_latency_ms: 0.49768199999999996
+    uncorr_025:
+      parameter_id: post_m32_efc200_ef64_c50
+      parameters:
+        M: 32
+        ef_construction: 200
+        ef_search: 64
+        candidate_count: 50
+      tuning_mean_recall: 0.96
+      tuning_mean_latency_ms: 0.07229933333333333
+      tuning_p95_latency_ms: 0.08018499999999999
+      tuning_failure_rate: 0.23333333333333334
+      meets_target_recall: true
+      selection_reason: minimum_latency_at_target
+      original_selection_mean_recall: 0.96
+      original_selection_mean_latency_ms: 0.07214666666666666
+    uncorr_075:
+      parameter_id: post_m32_efc200_ef32_c20
+      parameters:
+        M: 32
+        ef_construction: 200
+        ef_search: 32
+        candidate_count: 20
+      tuning_mean_recall: 0.99
+      tuning_mean_latency_ms: 0.049808000000000005
+      tuning_p95_latency_ms: 0.0551
+      tuning_failure_rate: 0.03333333333333333
+      meets_target_recall: true
+      selection_reason: minimum_latency_at_target
+      original_selection_mean_recall: 0.99
+      original_selection_mean_latency_ms: 0.05028
+  prefilter:
+    corr_005:
+      parameter_id: prefilter_exact
+      parameters:
+        backend: numpy
+      tuning_mean_recall: 1.0
+      tuning_mean_latency_ms: 0.08831333333333333
+      tuning_p95_latency_ms: 0.090655
+      tuning_failure_rate: 0.0
+      meets_target_recall: true
+      selection_reason: minimum_latency_at_target
+      original_selection_mean_recall: 1.0
+      original_selection_mean_latency_ms: 0.09257666666666667
+    corr_025:
+      parameter_id: prefilter_exact
+      parameters:
+        backend: numpy
+      tuning_mean_recall: 1.0
+      tuning_mean_latency_ms: 0.7453886666666667
+      tuning_p95_latency_ms: 0.813195
+      tuning_failure_rate: 0.0
+      meets_target_recall: true
+      selection_reason: minimum_latency_at_target
+      original_selection_mean_recall: 1.0
+      original_selection_mean_latency_ms: 0.8841953333333333
+    corr_075:
+      parameter_id: prefilter_exact
+      parameters:
+        backend: numpy
+      tuning_mean_recall: 1.0
+      tuning_mean_latency_ms: 2.0442226666666667
+      tuning_p95_latency_ms: 2.2064449999999995
+      tuning_failure_rate: 0.0
+      meets_target_recall: true
+      selection_reason: minimum_latency_at_target
+      original_selection_mean_recall: 1.0
+      original_selection_mean_latency_ms: 2.5184013333333333
+    uncorr_005:
+      parameter_id: prefilter_exact
+      parameters:
+        backend: numpy
+      tuning_mean_recall: 1.0
+      tuning_mean_latency_ms: 0.085488
+      tuning_p95_latency_ms: 0.09171
+      tuning_failure_rate: 0.0
+      meets_target_recall: true
+      selection_reason: minimum_latency_at_target
+      original_selection_mean_recall: 1.0
+      original_selection_mean_latency_ms: 0.08783066666666667
+    uncorr_025:
+      parameter_id: prefilter_exact
+      parameters:
+        backend: numpy
+      tuning_mean_recall: 1.0
+      tuning_mean_latency_ms: 0.7289246666666666
+      tuning_p95_latency_ms: 0.772185
+      tuning_failure_rate: 0.0
+      meets_target_recall: true
+      selection_reason: minimum_latency_at_target
+      original_selection_mean_recall: 1.0
+      original_selection_mean_latency_ms: 0.7969926666666667
+    uncorr_075:
+      parameter_id: prefilter_exact
+      parameters:
+        backend: numpy
+      tuning_mean_recall: 1.0
+      tuning_mean_latency_ms: 2.0171933333333336
+      tuning_p95_latency_ms: 2.153325
+      tuning_failure_rate: 0.0
+      meets_target_recall: true
+      selection_reason: minimum_latency_at_target
+      original_selection_mean_recall: 1.0
+      original_selection_mean_latency_ms: 2.869167333333333

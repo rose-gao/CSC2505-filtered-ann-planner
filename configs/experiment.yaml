@@ -65,3 +65,68 @@ strategy_parameters:
     executable: third_party/acorn/build/acorn_benchmark.exe
     runtime_bin_dir: C:/msys64/ucrt64/bin
     timeout_seconds: 600
+
+tuning:
+  postfilter:
+    ef_search_values: [64, 128, 256, 512, 1024]
+    candidate_count_values: [50, 100, 200, 500, 1000]
+    require_ef_ge_candidates: true
+
+  acorn:
+    ef_search_values: [32, 64, 128, 256, 512, 1024]
+
+  selection:
+    objective: minimize_mean_latency
+    scope: per_filter
+    fallback: maximize_recall
+
+refinement:
+  postfilter_expansion:
+    filters: [corr_005, corr_025]
+    candidates:
+      - {ef_search: 2048, candidate_count: 2000}
+      - {ef_search: 4096, candidate_count: 4000}
+      - {ef_search: 8192, candidate_count: 8000}
+      - {ef_search: 10000, candidate_count: 10000}
+
+  acorn_graph:
+    filters: [corr_005]
+    ef_search_values: [64, 256]
+    variants:
+      - {M: 32, gamma: 1, M_beta: 64}
+      - {M: 32, gamma: 4, M_beta: 32}
+      - {M: 32, gamma: 8, M_beta: 32}
+      - {M: 32, gamma: 16, M_beta: 32}
+      - {M: 32, gamma: 12, M_beta: 64}
+      - {M: 32, gamma: 12, M_beta: 16}
+
+  acorn_lower_effort:
+    filters:
+      - corr_025
+      - corr_075
+      - uncorr_005
+      - uncorr_025
+      - uncorr_075
+    ef_search_values: [16, 24]
+
+  postfilter_lower_effort:
+    filters: [uncorr_025, uncorr_075]
+    candidates:
+      - {ef_search: 32, candidate_count: 20}
+      - {ef_search: 32, candidate_count: 30}
+
+confirmation:
+  acorn_graph:
+    M: 32
+    gamma: 12
+    M_beta: 16
+
+    filters:
+      - corr_005
+      - corr_025
+      - corr_075
+      - uncorr_005
+      - uncorr_025
+      - uncorr_075
+
+    ef_search_values: [16, 24, 32, 64, 128, 256]
